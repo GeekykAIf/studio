@@ -1,0 +1,94 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from '@/components/ui/avatar';
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarFooter,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarSeparator,
+} from '@/components/ui/sidebar';
+import {
+  Map,
+  Ticket,
+  Package,
+  Wallet,
+  Compass,
+  HelpCircle,
+  Bell,
+  Languages,
+} from 'lucide-react';
+import { Logo } from './logo';
+import { ThemeToggle } from './theme-toggle';
+import { Button } from './ui/button';
+
+const menuItems = [
+  { href: '/', label: 'Route Planner', icon: Map },
+  { href: '/bookings', label: 'My Bookings', icon: Ticket },
+  { href: '/tickets', label: 'Ticket Wallet', icon: Wallet },
+  { href: '/logistics', label: 'Logistics', icon: Package },
+  { href: '/explore', label: 'Explore Places', icon: Compass },
+  { href: '/support', label: 'Help & Support', icon: HelpCircle },
+];
+
+export function MainSidebar() {
+  const pathname = usePathname();
+
+  return (
+    <Sidebar>
+      <SidebarHeader>
+        <Logo />
+      </SidebarHeader>
+      <SidebarContent>
+        <SidebarMenu>
+          {menuItems.map((item) => (
+            <SidebarMenuItem key={item.label}>
+              <Link href={item.href} passHref legacyBehavior>
+                <SidebarMenuButton
+                  isActive={pathname === item.href}
+                  tooltip={item.label}
+                >
+                  <item.icon />
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+              </Link>
+            </SidebarMenuItem>
+          ))}
+        </SidebarMenu>
+      </SidebarContent>
+      <SidebarSeparator />
+      <SidebarFooter className="items-center gap-4 p-4">
+        <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:hidden">
+          <ThemeToggle />
+          <Button variant="ghost" size="icon">
+            <Languages />
+            <span className="sr-only">Language</span>
+          </Button>
+          <Button variant="ghost" size="icon">
+            <Bell />
+            <span className="sr-only">Notifications</span>
+          </Button>
+        </div>
+        <div className="flex w-full items-center gap-3">
+          <Avatar className="size-8">
+            <AvatarImage src="https://picsum.photos/seed/user/40/40" alt="User" />
+            <AvatarFallback>U</AvatarFallback>
+          </Avatar>
+          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
+            <span className="text-sm font-semibold">User</span>
+            <span className="text-xs text-muted-foreground">user@email.com</span>
+          </div>
+        </div>
+      </SidebarFooter>
+    </Sidebar>
+  );
+}

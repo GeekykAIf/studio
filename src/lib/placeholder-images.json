@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "explore-1",
+      "description": "Metropolis Grand Central",
+      "imageUrl": "https://picsum.photos/seed/101/600/400",
+      "imageHint": "train station"
+    },
+    {
+      "id": "explore-2",
+      "description": "Riverside Park",
+      "imageUrl": "https://picsum.photos/seed/102/600/400",
+      "imageHint": "city park"
+    },
+    {
+      "id": "explore-3",
+      "description": "Downtown Art Museum",
+      "imageUrl": "https://picsum.photos/seed/103/600/400",
+      "imageHint": "art museum"
+    },
+    {
+      "id": "explore-4",
+      "description": "The Tech Sphere",
+      "imageUrl": "https://picsum.photos/seed/104/600/400",
+      "imageHint": "modern architecture"
+    },
+    {
+      "id": "explore-5",
+      "description": "Oceanview Pier",
+      "imageUrl": "https://picsum.photos/seed/105/600/400",
+      "imageHint": "pier ocean"
+    },
+    {
+      "id": "explore-6",
+      "description": "Historic Market Square",
+      "imageUrl": "https://picsum.photos/seed/106/600/400",
+      "imageHint": "market square"
+    }
+  ]
 }
