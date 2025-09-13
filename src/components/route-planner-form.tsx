@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Loader2, ArrowRight } from 'lucide-react';
+import { Loader2, ArrowRight, LocateFixed } from 'lucide-react';
 import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -52,6 +52,38 @@ export function RoutePlannerForm() {
       preferences: 'balanced',
     },
   });
+
+  const handleUseMyLocation = () => {
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          // For simplicity, we'll just use a string. The AI can interpret this.
+          // A real app might use a reverse geocoding service.
+          form.setValue('source', `My current location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
+          toast({
+            title: 'Location Set',
+            description: 'Your current location has been set as the source.',
+          });
+        },
+        (error) => {
+          console.error("Error getting location: ", error);
+          toast({
+            variant: 'destructive',
+            title: 'Location Error',
+            description: 'Could not access your location. Please ensure you have granted permission.',
+          });
+        }
+      );
+    } else {
+      toast({
+        variant: 'destructive',
+        title: 'Unsupported',
+        description: 'Geolocation is not supported by your browser.',
+      });
+    }
+  };
+
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setLoading(true);
@@ -90,9 +122,20 @@ export function RoutePlannerForm() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>From</FormLabel>
-                      <FormControl>
-                        <Input placeholder="Enter starting location" {...field} />
-                      </FormControl>
+                       <div className="flex gap-2">
+                        <FormControl>
+                          <Input placeholder="Enter starting location" {...field} />
+                        </FormControl>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="icon"
+                          onClick={handleUseMyLocation}
+                          aria-label="Use my location"
+                        >
+                          <LocateFixed className="h-4 w-4" />
+                        </Button>
+                      </div>
                       <FormMessage />
                     </FormItem>
                   )}
