@@ -59,7 +59,6 @@ const menuItems = [
   { href: '/profile', label: 'Profile', icon: User },
   { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/support', label: 'Help & Support', icon: HelpCircle },
-  { href: '/notifications', label: 'Notifications', icon: Bell },
 ];
 
 const languageNames: { [key: string]: string } = {
@@ -170,6 +169,11 @@ export function MainSidebar() {
         </AlertDialog>
 
         <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:flex-col">
+            <Link href="/notifications" className="w-full group-data-[collapsible=icon]:w-auto">
+                <Button variant="ghost" size="icon" aria-label={t('Notifications')} className="w-full group-data-[collapsible=icon]:w-auto">
+                    <Bell />
+                </Button>
+            </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                  <Button variant="ghost" size="icon" aria-label={t('Language')}>
