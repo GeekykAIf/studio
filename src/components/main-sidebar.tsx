@@ -13,7 +13,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
-  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   Map,
@@ -56,6 +55,7 @@ const menuItems = [
   { href: '/explore', label: 'Explore Places', icon: Compass },
   { href: '/tracking', label: 'Live Tracking', icon: Waypoints },
   { href: '/support', label: 'Help & Support', icon: HelpCircle },
+  { href: '/notifications', label: 'Notifications', icon: Bell },
 ];
 
 const languageNames: { [key: string]: string } = {
@@ -70,7 +70,6 @@ const languageNames: { [key: string]: string } = {
 export function MainSidebar() {
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
-  const { state } = useSidebar();
   const [isEmergency, setIsEmergency] = useState(false);
   const { toast } = useToast();
 
@@ -166,8 +165,28 @@ export function MainSidebar() {
           </AlertDialogContent>
         </AlertDialog>
 
-        <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:hidden">
-          <ThemeToggle />
+        <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:flex-col">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                 <Button variant="ghost" size="icon" aria-label={t('Language')}>
+                    <Languages />
+                  </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuLabel>{t('Language')}</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                {languageOptions.map((lang) => (
+                  <DropdownMenuItem
+                    key={lang}
+                    onSelect={() => setLanguage(lang)}
+                    className={language === lang ? 'bg-accent' : ''}
+                  >
+                    {languageNames[lang]}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <ThemeToggle />
         </div>
       </SidebarFooter>
     </Sidebar>
