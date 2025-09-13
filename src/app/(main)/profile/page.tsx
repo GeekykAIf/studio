@@ -21,11 +21,11 @@ export default function ProfilePage() {
     <Card>
       <CardHeader>
         <CardTitle>My Profile</CardTitle>
-        <CardDescription>Your personal information.</CardDescription>
+        <CardDescription>Your personal information and account details.</CardDescription>
       </CardHeader>
       <CardContent>
          <div className="flex flex-col items-center gap-4 pt-8">
-            <Avatar className="h-24 w-24">
+            <Avatar className="h-24 w-24 border-2 border-primary">
                 <AvatarImage src="/avatars/01.png" alt={`@${user.name}`} />
                 <AvatarFallback className="text-3xl">{user.name.charAt(0).toUpperCase()}</AvatarFallback>
             </Avatar>

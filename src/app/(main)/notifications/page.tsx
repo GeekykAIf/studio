@@ -9,10 +9,10 @@ export default function NotificationsPage() {
         <CardTitle>Notifications</CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="flex flex-col items-center justify-center gap-4 text-center text-muted-foreground p-8 border-dashed border rounded-lg">
-          <Bell className="h-12 w-12" />
+        <div className="flex flex-col items-center justify-center gap-4 text-center text-muted-foreground p-12 border-dashed border-2 rounded-lg">
+          <Bell className="h-16 w-16 text-muted-foreground/50" />
           <h2 className="text-xl font-semibold text-foreground">No New Notifications</h2>
-          <p>You're all caught up! We'll let you know when there's something new.</p>
+          <p className="max-w-xs">You're all caught up! We'll let you know when there's something new for you.</p>
         </div>
       </CardContent>
     </Card>
