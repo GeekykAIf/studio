@@ -246,7 +246,7 @@ function RoutePlannerFormComponent() {
                            <div key={i} className="flex flex-col gap-1">
                                 <p className="font-semibold">{segment.details}</p>
                                 <p className="text-muted-foreground">
-                                    {segment.duration} &bull; ₹{segment.cost.toFixed(2)}
+                                    {segment.duration} &bull; {segment.cost.toFixed(2)} Rupees
                                 </p>
                             </div>
                         ))}
@@ -261,7 +261,7 @@ function RoutePlannerFormComponent() {
                         </div>
                          <div className="text-center">
                             <p className="text-muted-foreground text-xs">Total Cost</p>
-                            <p>₹{route.totalCost.toFixed(2)}</p>
+                            <p>{route.totalCost.toFixed(2)} Rupees</p>
                         </div>
                         <div className="text-center">
                            <p className="text-muted-foreground text-xs">Score</p>
