@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useState } from 'react';
@@ -13,6 +14,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   Map,
@@ -72,6 +74,13 @@ export function MainSidebar() {
   const { language, setLanguage, t } = useLanguage();
   const [isEmergency, setIsEmergency] = useState(false);
   const { toast } = useToast();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
 
   const languageOptions = Object.keys(translations) as (keyof typeof translations)[];
@@ -120,7 +129,7 @@ export function MainSidebar() {
         <SidebarMenu>
           {menuItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href}>
+              <Link href={item.href} onClick={handleLinkClick}>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
                   tooltip={t(item.label)}
@@ -135,7 +144,7 @@ export function MainSidebar() {
         <SidebarSeparator />
         <SidebarMenu>
           <SidebarMenuItem>
-            <Link href="/profile">
+            <Link href="/profile" onClick={handleLinkClick}>
               <SidebarMenuButton
                 isActive={pathname === '/profile'}
                 tooltip={t('Profile')}
@@ -146,7 +155,7 @@ export function MainSidebar() {
             </Link>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/settings">
+            <Link href="/settings" onClick={handleLinkClick}>
               <SidebarMenuButton
                 isActive={pathname === '/settings'}
                 tooltip={t('Settings')}
@@ -156,8 +165,19 @@ export function MainSidebar() {
               </SidebarMenuButton>
             </Link>
           </SidebarMenuItem>
+            <SidebarMenuItem>
+                <Link href="/notifications" onClick={handleLinkClick}>
+                    <SidebarMenuButton
+                    isActive={pathname === '/notifications'}
+                    tooltip={t('Notifications')}
+                    >
+                    <Bell />
+                    <span>{t('Notifications')}</span>
+                    </SidebarMenuButton>
+                </Link>
+            </SidebarMenuItem>
           <SidebarMenuItem>
-            <Link href="/support">
+            <Link href="/support" onClick={handleLinkClick}>
               <SidebarMenuButton
                 isActive={pathname === '/support'}
                 tooltip={t('Help & Support')}
