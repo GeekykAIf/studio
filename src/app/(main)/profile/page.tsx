@@ -6,9 +6,16 @@ import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/com
 import { User, Mail, Phone, ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useRouter } from 'next/navigation';
+import { useAuth } from '@/context/auth-context';
 
 export default function ProfilePage() {
   const router = useRouter();
+  const { user } = useAuth();
+
+  const getInitials = (phone: string | null | undefined) => {
+    if (!phone) return 'U';
+    return phone.slice(-2);
+  }
 
   return (
     <div className="space-y-6">
@@ -22,17 +29,17 @@ export default function ProfilePage() {
       <Card>
         <CardHeader>
           <CardTitle>Personal Information</CardTitle>
-          <CardDescription>View and manage your personal information.</CardDescription>
+          <CardDescription>View your personal information.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="flex flex-col items-center gap-4 sm:flex-row">
             <Avatar className="h-24 w-24">
-              <AvatarImage src="https://picsum.photos/seed/user/96/96" alt="User" />
-              <AvatarFallback>U</AvatarFallback>
+              <AvatarImage src={user ? `https://picsum.photos/seed/${user.uid}/96/96` : undefined} alt="User" />
+              <AvatarFallback>{getInitials(user?.phoneNumber)}</AvatarFallback>
             </Avatar>
             <div className="space-y-1 text-center sm:text-left">
-              <h2 className="text-2xl font-semibold">Demo User</h2>
-              <p className="text-muted-foreground">user@email.com</p>
+              <h2 className="text-2xl font-semibold">{user?.phoneNumber || 'Demo User'}</h2>
+              <p className="text-muted-foreground">{user?.email || 'user@email.com'}</p>
             </div>
           </div>
         </CardContent>
@@ -42,17 +49,9 @@ export default function ProfilePage() {
           <CardTitle>Contact Information</CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center gap-3">
-            <User className="h-5 w-5 text-muted-foreground" />
-            <span className="text-sm">Demo User</span>
-          </div>
-          <div className="flex items-center gap-3">
-            <Mail className="h-5 w-5 text-muted-foreground" />
-            <span className="text-sm">user@email.com</span>
-          </div>
            <div className="flex items-center gap-3">
             <Phone className="h-5 w-5 text-muted-foreground" />
-            <span className="text-sm">+91 12345 67890</span>
+            <span className="text-sm">{user?.phoneNumber || 'Not available'}</span>
           </div>
         </CardContent>
       </Card>
