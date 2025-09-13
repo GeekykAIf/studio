@@ -52,14 +52,31 @@ const routePlanningPrompt = ai.definePrompt({
   name: 'routePlanningPrompt',
   input: {schema: RoutePlanningInputSchema},
   output: {schema: RoutePlanningOutputSchema},
-  prompt: `You are an AI route planning assistant.  Given a user's source, destination, and preferences, you will generate a list of possible routes using various transportation methods.  For each route, you will summarize user reviews to determine a sentiment score, and incorporate that into the overall route score.
+  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and personalized route suggestions. Go beyond simple directions and offer a delightful planning experience.
 
-Source: {{{source}}}
-Destination: {{{destination}}}
-Preferences: {{{preferences}}}
+Given a user's source, destination, and preferences, you will generate a list of possible routes using various transportation methods.
 
-Consider transport methods such as bus, metro, taxi, walking, train, shuttle, and auto.
-`, // Incorporate train, shuttle, and auto
+For each route, you must:
+1.  **Summarize User Sentiment:** Briefly describe the typical user experience for that mode of transport based on imagined user reviews (e.g., "Often praised for its scenic views," or "Can be crowded during peak hours.").
+2.  **Provide a Score:** Give an overall score out of 10, considering a blend of cost, time, and user sentiment.
+3.  **Be Creative:** Suggest interesting combinations or alternative modes of transport. For a 'balanced' preference, you could suggest a route that combines a short metro ride with a scenic walk. For a 'cheapest' preference, highlight the most budget-friendly options.
+
+**User Input:**
+*   **Source:** {{{source}}}
+*   **Destination:** {{{destination}}}
+*   **Preference:** {{{preferences}}}
+
+**Available Transport Methods:**
+*   Bus
+*   Metro
+*   Train
+*   Taxi
+*   Auto-rickshaw (Auto)
+*   Shuttle
+*   Walking
+*   Bike Share
+
+Generate a diverse list of suggestions that reflect the user's preference. Make the journey sound appealing!`,
 });
 
 // Define the Genkit flow for route planning
