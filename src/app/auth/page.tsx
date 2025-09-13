@@ -39,12 +39,14 @@ export default function AuthPage() {
 
   useEffect(() => {
     const auth = getAuth(app);
-    window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
-      size: 'invisible',
-      callback: (response: any) => {
-        // reCAPTCHA solved, allow signInWithPhoneNumber.
-      },
-    });
+    if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', {
+            size: 'invisible',
+            callback: (response: any) => {
+            // reCAPTCHA solved, allow signInWithPhoneNumber.
+            },
+        });
+    }
   }, [app]);
 
   const handleSendOtp = async () => {
