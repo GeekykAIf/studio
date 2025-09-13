@@ -5,11 +5,6 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from '@/components/ui/avatar';
-import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
@@ -126,14 +121,11 @@ export function MainSidebar() {
             <SidebarMenuItem key={item.label}>
               <Link href={item.href}>
                 <SidebarMenuButton
-                  asChild
                   isActive={pathname === item.href}
                   tooltip={t(item.label)}
                 >
-                  <div>
-                    <item.icon />
-                    <span>{t(item.label)}</span>
-                  </div>
+                  <item.icon />
+                  <span>{t(item.label)}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -204,16 +196,6 @@ export function MainSidebar() {
               <DropdownMenuItem>New message from support.</DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-        </div>
-        <div className="flex w-full items-center gap-3">
-          <Avatar className="size-8">
-            <AvatarImage src="https://picsum.photos/seed/user/40/40" alt="User" />
-            <AvatarFallback>U</AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold">{t('User')}</span>
-            <span className="text-xs text-muted-foreground">user@email.com</span>
-          </div>
         </div>
       </SidebarFooter>
     </Sidebar>
