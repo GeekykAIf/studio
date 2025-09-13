@@ -1,3 +1,4 @@
+
 const translations = {
   en: {
     "Route Planner": "Route Planner",
@@ -15,6 +16,7 @@ const translations = {
     "Hindi": "Hindi",
     "Chinese": "Chinese",
     "Arabic": "Arabic",
+    "Live Tracking": "Live Tracking",
   },
   es: {
     "Route Planner": "Planificador de Rutas",
@@ -32,6 +34,7 @@ const translations = {
     "Hindi": "Hindi",
     "Chinese": "Chino",
     "Arabic": "Árabe",
+    "Live Tracking": "Seguimiento en Vivo",
   },
   bn: {
     "Route Planner": "রুট পরিকল্পনাকারী",
@@ -49,6 +52,7 @@ const translations = {
     "Hindi": "হিন্দি",
     "Chinese": "চীনা",
     "Arabic": "আরবি",
+    "Live Tracking": "লাইভ ট্র্যাকিং",
   },
   hi: {
     "Route Planner": "मार्ग योजनाकार",
@@ -66,6 +70,7 @@ const translations = {
     "Hindi": "हिंदी",
     "Chinese": "चीनी",
     "Arabic": "अरबी",
+    "Live Tracking": "लाइव ट्रैकिंग",
   },
   zh: {
     "Route Planner": "路线规划",
@@ -83,6 +88,7 @@ const translations = {
     "Hindi": "印地语",
     "Chinese": "中文",
     "Arabic": "阿拉伯语",
+    "Live Tracking": "实时追踪",
   },
   ar: {
     "Route Planner": "مخطط الطريق",
@@ -100,6 +106,7 @@ const translations = {
     "Hindi": "الهندية",
     "Chinese": "الصينية",
     "Arabic": "عربي",
+    "Live Tracking": "تتبع مباشر",
   },
 };
 
