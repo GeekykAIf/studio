@@ -77,7 +77,7 @@ export function RoutePlannerForm() {
         <CardHeader>
           <CardTitle>Plan Your Journey</CardTitle>
           <CardDescription>
-            Welcome to Transit<span className="text-red-500">Link</span>
+            Find the best routes for your travel.
           </CardDescription>
         </CardHeader>
         <CardContent>
