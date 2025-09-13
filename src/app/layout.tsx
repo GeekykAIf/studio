@@ -5,8 +5,6 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
-import { AuthProvider } from '@/context/auth-context';
-import { FirebaseProvider } from '@/context/firebase-context';
 
 const ptSans = PT_Sans({
   subsets: ['latin'],
@@ -41,14 +39,10 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <FirebaseProvider>
-            <AuthProvider>
-              <LanguageProvider>
-                {children}
-                <Toaster />
-              </LanguageProvider>
-            </AuthProvider>
-          </FirebaseProvider>
+          <LanguageProvider>
+            {children}
+            <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
