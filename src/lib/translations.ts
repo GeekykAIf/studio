@@ -17,6 +17,8 @@ const translations = {
     "Chinese": "Chinese",
     "Arabic": "Arabic",
     "Live Tracking": "Live Tracking",
+    "Profile": "Profile",
+    "Settings": "Settings",
   },
   es: {
     "Route Planner": "Planificador de Rutas",
@@ -35,6 +37,8 @@ const translations = {
     "Chinese": "Chino",
     "Arabic": "Árabe",
     "Live Tracking": "Seguimiento en Vivo",
+    "Profile": "Perfil",
+    "Settings": "Configuración",
   },
   bn: {
     "Route Planner": "রুট পরিকল্পনাকারী",
@@ -53,6 +57,8 @@ const translations = {
     "Chinese": "চীনা",
     "Arabic": "আরবি",
     "Live Tracking": "লাইভ ট্র্যাকিং",
+    "Profile": "প্রোফাইল",
+    "Settings": "সেটিংস",
   },
   hi: {
     "Route Planner": "मार्ग योजनाकार",
@@ -71,6 +77,8 @@ const translations = {
     "Chinese": "चीनी",
     "Arabic": "अरबी",
     "Live Tracking": "लाइव ट्रैकिंग",
+    "Profile": "प्रोफ़ाइल",
+    "Settings": "सेटिंग्स",
   },
   zh: {
     "Route Planner": "路线规划",
@@ -89,6 +97,8 @@ const translations = {
     "Chinese": "中文",
     "Arabic": "阿拉伯语",
     "Live Tracking": "实时追踪",
+    "Profile": "个人资料",
+    "Settings": "设置",
   },
   ar: {
     "Route Planner": "مخطط الطريق",
@@ -107,6 +117,8 @@ const translations = {
     "Chinese": "الصينية",
     "Arabic": "عربي",
     "Live Tracking": "تتبع مباشر",
+    "Profile": "الملف الشخصي",
+    "Settings": "الإعدادات",
   },
 };
 

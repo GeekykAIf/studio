@@ -26,6 +26,8 @@ import {
   Siren,
   Loader2,
   Waypoints,
+  User,
+  Settings,
 } from 'lucide-react';
 import {
   AlertDialog,
@@ -54,6 +56,8 @@ const menuItems = [
   { href: '/logistics', label: 'Logistics', icon: Package },
   { href: '/explore', label: 'Explore Places', icon: Compass },
   { href: '/tracking', label: 'Live Tracking', icon: Waypoints },
+  { href: '/profile', label: 'Profile', icon: User },
+  { href: '/settings', label: 'Settings', icon: Settings },
   { href: '/support', label: 'Help & Support', icon: HelpCircle },
   { href: '/notifications', label: 'Notifications', icon: Bell },
 ];
