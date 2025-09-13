@@ -31,6 +31,9 @@ import { Logo } from './logo';
 import { ThemeToggle } from './theme-toggle';
 import { Button } from './ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
+import { useLanguage } from '@/context/language-context';
+import translations from '@/lib/translations';
+
 
 const menuItems = [
   { href: '/', label: 'Route Planner', icon: Map },
@@ -43,6 +46,10 @@ const menuItems = [
 
 export function MainSidebar() {
   const pathname = usePathname();
+  const { language, setLanguage, t } = useLanguage();
+
+  const languageOptions = Object.keys(translations) as (keyof typeof translations)[];
+
 
   return (
     <Sidebar>
@@ -56,10 +63,10 @@ export function MainSidebar() {
               <Link href={item.href} passHref legacyBehavior>
                 <SidebarMenuButton
                   isActive={pathname === item.href}
-                  tooltip={item.label}
+                  tooltip={t(item.label)}
                 >
                   <item.icon />
-                  <span>{item.label}</span>
+                  <span>{t(item.label)}</span>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -74,33 +81,20 @@ export function MainSidebar() {
             <DropdownMenuTrigger asChild>
               <Button variant="ghost" size="icon">
                 <Languages />
-                <span className="sr-only">Language</span>
+                <span className="sr-only">{t('Language')}</span>
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem>
-                English
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Español
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Bengali
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Hindi
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Chinese
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                Arabic
-              </DropdownMenuItem>
+              {languageOptions.map((lang) => (
+                 <DropdownMenuItem key={lang} onSelect={() => setLanguage(lang)}>
+                  {t(translations[lang][translations[lang]['Language' as keyof typeof translations[typeof lang]] as keyof typeof translations[typeof lang]])}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
           <Button variant="ghost" size="icon">
             <Bell />
-            <span className="sr-only">Notifications</span>
+            <span className="sr-only">{t('Notifications')}</span>
           </Button>
         </div>
         <div className="flex w-full items-center gap-3">
@@ -109,7 +103,7 @@ export function MainSidebar() {
             <AvatarFallback>U</AvatarFallback>
           </Avatar>
           <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold">User</span>
+            <span className="text-sm font-semibold">{t('User')}</span>
             <span className="text-xs text-muted-foreground">user@email.com</span>
           </div>
         </div>
