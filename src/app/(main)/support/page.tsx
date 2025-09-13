@@ -1,6 +1,7 @@
+
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { HelpCircle } from 'lucide-react';
+import { HelpCircle, Code } from 'lucide-react';
 
 export default function SupportPage() {
   const faqs = [
@@ -41,6 +42,17 @@ export default function SupportPage() {
               </AccordionContent>
             </AccordionItem>
           ))}
+           <AccordionItem value="developer">
+            <AccordionTrigger>
+              <div className="flex items-center gap-2">
+                <Code className="h-4 w-4" />
+                <span>Developer</span>
+              </div>
+            </AccordionTrigger>
+            <AccordionContent>
+              developed by Kaif Kamal
+            </AccordionContent>
+          </AccordionItem>
         </Accordion>
       </CardContent>
     </Card>
