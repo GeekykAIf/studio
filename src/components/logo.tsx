@@ -6,7 +6,7 @@ export function Logo({ className }: { className?: string }) {
     <div className={cn('flex items-center gap-2 text-lg font-bold', className)}>
       <CustomLogo className="h-8 w-auto" />
       <span>
-        Transit<span className="text-red-500">Link</span>
+        Transit<span className="text-primary">Link</span>
       </span>
     </div>
   );
