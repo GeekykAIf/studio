@@ -38,7 +38,7 @@ const translations = {
     "My Bookings": "আমার বুকিং",
     "Ticket Wallet": "টিকেট ওয়ালেট",
     "Logistics": "লজিস্টিকস",
-    "Explore Places": "مكانগুলি অন্বেষণ করুন",
+    "Explore Places": "স্থানগুলি অন্বেষণ করুন",
     "Help & Support": "সাহায্য ও সাপোর্ট",
     "Language": "ভাষা",
     "Notifications": "বিজ্ঞপ্তি",
