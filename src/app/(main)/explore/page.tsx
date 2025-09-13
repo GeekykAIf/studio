@@ -3,6 +3,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getPlaceSuggestions } from '@/lib/actions/place-suggestions';
 import type { PlaceSuggestionsOutput } from '@/ai/schemas/place-suggestions';
@@ -116,10 +117,12 @@ export default function ExplorePage() {
                     <p className="text-sm text-muted-foreground mt-2 mb-4">
                       {place.description}
                     </p>
-                    <Button variant="outline" size="sm" className="w-full">
-                      <MapPin className="mr-2 h-4 w-4" />
-                      Find Routes
-                    </Button>
+                    <Link href={`/?destination=${encodeURIComponent(place.name)}`} className="w-full">
+                      <Button variant="outline" size="sm" className="w-full">
+                        <MapPin className="mr-2 h-4 w-4" />
+                        Find Routes
+                      </Button>
+                    </Link>
                   </div>
                 </CardContent>
               </Card>
@@ -150,10 +153,12 @@ export default function ExplorePage() {
                   <p className="text-sm text-muted-foreground mt-1 mb-3">
                     A popular destination to visit.
                   </p>
-                  <Button variant="outline" size="sm" className="w-full">
-                    <MapPin className="mr-2 h-4 w-4" />
-                    Find Routes
-                  </Button>
+                  <Link href={`/?destination=${encodeURIComponent(place.description)}`} className="w-full">
+                    <Button variant="outline" size="sm" className="w-full">
+                      <MapPin className="mr-2 h-4 w-4" />
+                      Find Routes
+                    </Button>
+                  </Link>
                 </div>
               </CardContent>
             </Card>

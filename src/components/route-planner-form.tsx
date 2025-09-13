@@ -1,10 +1,12 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import * as React from 'react';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
+import { useSearchParams } from 'next/navigation';
 import { getRouteSuggestions } from '@/lib/actions/route-planning';
 import type { RoutePlanningOutput } from '@/ai/flows/route-planning-assistance';
 import {
@@ -40,10 +42,11 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
-export function RoutePlannerForm() {
+function RoutePlannerFormComponent() {
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<RoutePlanningOutput | null>(null);
   const { toast } = useToast();
+  const searchParams = useSearchParams();
 
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
@@ -53,6 +56,14 @@ export function RoutePlannerForm() {
       preferences: 'balanced',
     },
   });
+
+  useEffect(() => {
+    const destination = searchParams.get('destination');
+    if (destination) {
+      form.setValue('destination', destination);
+    }
+  }, [searchParams, form]);
+
 
   const handleUseMyLocation = () => {
     if (navigator.geolocation) {
@@ -271,5 +282,13 @@ export function RoutePlannerForm() {
         </div>
       )}
     </div>
+  );
+}
+
+export function RoutePlannerForm() {
+  return (
+    <React.Suspense fallback={<div>Loading...</div>}>
+      <RoutePlannerFormComponent />
+    </React.Suspense>
   );
 }
