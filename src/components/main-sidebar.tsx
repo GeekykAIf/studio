@@ -116,7 +116,7 @@ export function MainSidebar() {
 
 
   return (
-    <Sidebar>
+    <Sidebar collapsible="icon">
       <SidebarHeader>
         <Logo />
       </SidebarHeader>
