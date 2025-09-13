@@ -5,7 +5,7 @@ import { useState } from 'react';
 import Image from 'next/image';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { getPlaceSuggestions } from '@/lib/actions/place-suggestions';
-import type { PlaceSuggestionsOutput } from '@/ai/flows/place-suggestions';
+import type { PlaceSuggestionsOutput } from '@/ai/schemas/place-suggestions';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { MapPin, Search, Loader2 } from 'lucide-react';

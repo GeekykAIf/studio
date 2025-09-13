@@ -1,10 +1,7 @@
 'use server';
 
-import {
-  getPlaceSuggestions as getPlaceSuggestionsFlow,
-  type PlaceSuggestionsInput,
-  type PlaceSuggestionsOutput,
-} from '@/ai/flows/place-suggestions';
+import { getPlaceSuggestions as getPlaceSuggestionsFlow } from '@/ai/flows/place-suggestions';
+import type { PlaceSuggestionsInput, PlaceSuggestionsOutput } from '@/ai/schemas/place-suggestions';
 
 export async function getPlaceSuggestions(
   input: PlaceSuggestionsInput
