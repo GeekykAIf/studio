@@ -47,7 +47,7 @@ export default function AuthPage() {
             },
         });
     }
-  }, [app]);
+  }, []);
 
   const handleSendOtp = async () => {
     if (!phoneNumber || phoneNumber.length < 10) {
@@ -199,6 +199,3 @@ declare global {
     recaptchaVerifier: RecaptchaVerifier;
   }
 }
-
-
-
