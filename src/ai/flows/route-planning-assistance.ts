@@ -21,20 +21,31 @@ const RoutePlanningInputSchema = z.object({
 });
 export type RoutePlanningInput = z.infer<typeof RoutePlanningInputSchema>;
 
-// Define the schema for a single route suggestion
-const RouteSuggestionSchema = z.object({
+// Define a schema for a single segment of a route
+const RouteSegmentSchema = z.object({
   transportType: z
     .string()
-    .describe('The type of transportation for this route segment (e.g., bus, metro, taxi, walking).'),
-  estimatedTime: z.string().describe('The estimated time for this route segment.'),
-  cost: z.number().describe('The estimated cost for this route segment.'),
+    .describe('The mode of transport for this segment (e.g., walk, bus, metro, taxi).'),
+  duration: z.string().describe('The estimated duration for this segment (e.g., "15 min").'),
+  cost: z.number().describe('The estimated cost for this segment in INR.'),
+  details: z.string().describe('Specific details for this segment, like bus number or metro line.'),
+});
+
+// Define the schema for a single complete route suggestion
+const RouteSuggestionSchema = z.object({
+  routeName: z.string().describe('A descriptive name for the entire route (e.g., "The Scenic Metro Path").'),
+  segments: z.array(RouteSegmentSchema).describe('The sequence of segments that make up this route.'),
+  totalTime: z.string().describe('The total estimated time for the entire route.'),
+  totalCost: z.number().describe('The total estimated cost for the entire route in INR.'),
   userSentimentSummary: z
     .string()
-    .describe('A summary of user sentiment regarding this route segment, derived from user reviews.'),
+    .describe('A summary of user sentiment regarding this route, derived from imagined user reviews.'),
   overallScore: z
     .number()
+    .min(1)
+    .max(10)
     .describe(
-      'An overall score for the route segment, taking into account cost, time, and user sentiment.'
+      'An overall score out of 10 for the route, considering cost, time, and user sentiment.'
     ),
 });
 
@@ -52,14 +63,20 @@ const routePlanningPrompt = ai.definePrompt({
   name: 'routePlanningPrompt',
   input: {schema: RoutePlanningInputSchema},
   output: {schema: RoutePlanningOutputSchema},
-  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and personalized route suggestions. Go beyond simple directions and offer a delightful planning experience.
+  prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and personalized multimodal route suggestions. Go beyond simple directions and offer a delightful planning experience.
 
-Given a user's source, destination, and preferences, you will generate a list of possible routes using various transportation methods. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
+Given a user's source, destination, and preferences, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
-For each route, you must:
-1.  **Summarize User Sentiment:** Briefly describe the typical user experience for that mode of transport based on imagined user reviews (e.g., "Often praised for its scenic views," or "Can be crowded during peak hours.").
-2.  **Provide a Score:** Give an overall score out of 10, considering a blend of cost, time, and user sentiment.
-3.  **Be Creative:** Suggest interesting combinations or alternative modes of transport. For a 'balanced' preference, you could suggest a route that combines a short metro ride with a scenic walk. For a 'cheapest' preference, highlight the most budget-friendly options.
+For each route, you must provide:
+1. **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey").
+2. **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
+    - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
+    - \`duration\`: Estimated time for the segment.
+    - \`cost\`: Estimated cost in Indian Rupees (₹).
+    - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park').
+3. **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
+4. **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
+5. **An Overall Score:** A score from 1 to 10, balancing cost, time, and user sentiment, reflecting the user's preference.
 
 **User Input:**
 *   **Source:** {{{source}}}
@@ -76,7 +93,7 @@ For each route, you must:
 *   Walking
 *   Bike Share
 
-Generate a diverse list of suggestions that reflect the user's preference. Make the journey sound appealing!`,
+Generate a diverse list of suggestions that reflect the user's preference. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. Ensure the generated data is realistic. Make the journey sound appealing!`,
 });
 
 // Define the Genkit flow for route planning

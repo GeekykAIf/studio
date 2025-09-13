@@ -24,7 +24,7 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Loader2, ArrowRight, LocateFixed } from 'lucide-react';
+import { Loader2, ArrowRight, LocateFixed, Plus, MoreHorizontal } from 'lucide-react';
 import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
@@ -58,8 +58,6 @@ export function RoutePlannerForm() {
       navigator.geolocation.getCurrentPosition(
         (position) => {
           const { latitude, longitude } = position.coords;
-          // For simplicity, we'll just use a string. The AI can interpret this.
-          // A real app might use a reverse geocoding service.
           form.setValue('source', `My current location (${latitude.toFixed(4)}, ${longitude.toFixed(4)})`);
           toast({
             title: 'Location Set',
@@ -212,43 +210,56 @@ export function RoutePlannerForm() {
           {results.length > 0 ? (
             results.map((route, index) => (
               <Card key={index}>
-                <CardContent className="p-6 pb-0">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex items-center gap-4">
-                      <TransportIcon transportType={route.transportType} className="h-8 w-8 text-primary" />
-                      <div>
-                        <p className="text-lg font-semibold capitalize">
-                          {route.transportType}
-                        </p>
-                        <p className="text-sm text-muted-foreground">
-                          {route.userSentimentSummary}
-                        </p>
-                      </div>
+                <CardHeader>
+                    <CardTitle>{route.routeName}</CardTitle>
+                    <CardDescription>{route.userSentimentSummary}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+                        {route.segments.map((segment, i) => (
+                            <React.Fragment key={i}>
+                                <div className="flex flex-col items-center gap-1 text-center">
+                                    <TransportIcon transportType={segment.transportType} className="h-6 w-6" />
+                                    <span className="text-xs font-semibold uppercase">{segment.transportType}</span>
+                                </div>
+                                {i < route.segments.length - 1 && <MoreHorizontal className="h-5 w-5" />}
+                            </React.Fragment>
+                        ))}
                     </div>
-                    <div className="flex items-center gap-6 text-sm">
-                      <div className="text-center">
-                        <p className="font-semibold">{route.estimatedTime}</p>
-                        <p className="text-muted-foreground">ETA</p>
-                      </div>
-                      <div className="text-center">
-                        <p className="font-semibold">₹{route.cost.toFixed(2)}</p>
-                        <p className="text-muted-foreground">Cost</p>
-                      </div>
+
+                    <Separator />
+
+                    <div className="grid grid-cols-2 gap-4 text-sm sm:grid-cols-4">
+                        {route.segments.map((segment, i) => (
+                           <div key={i} className="flex flex-col gap-1">
+                                <p className="font-semibold">{segment.details}</p>
+                                <p className="text-muted-foreground">
+                                    {segment.duration} &bull; ₹{segment.cost.toFixed(2)}
+                                </p>
+                            </div>
+                        ))}
                     </div>
-                  </div>
-                   <Separator className="my-4" />
-                   <div className="flex items-center justify-between">
-                        <p className="text-xs text-muted-foreground">Overall Score</p>
-                        <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'}
-                          className="bg-accent text-accent-foreground"
-                          style={{
-                              backgroundColor: `hsl(var(--accent) / ${route.overallScore / 10})`
-                          }}>
-                          {route.overallScore}/10
-                        </Badge>
-                   </div>
+
+                    <Separator />
+
+                    <div className="flex items-center justify-between font-semibold">
+                        <div className="text-center">
+                            <p className="text-muted-foreground text-xs">Total Time</p>
+                            <p>{route.totalTime}</p>
+                        </div>
+                         <div className="text-center">
+                            <p className="text-muted-foreground text-xs">Total Cost</p>
+                            <p>₹{route.totalCost.toFixed(2)}</p>
+                        </div>
+                        <div className="text-center">
+                           <p className="text-muted-foreground text-xs">Score</p>
+                           <Badge variant={route.overallScore > 7 ? 'default' : route.overallScore > 4 ? 'secondary' : 'destructive'}>
+                            {route.overallScore}/10
+                           </Badge>
+                        </div>
+                    </div>
                 </CardContent>
-                <CardFooter className="p-6">
+                <CardFooter>
                     <Button className="w-full">Book Now</Button>
                 </CardFooter>
               </Card>

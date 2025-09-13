@@ -6,6 +6,7 @@ import {
   Footprints,
   Component,
   BusFront,
+  Train,
 } from 'lucide-react';
 
 interface TransportIconProps {
@@ -13,14 +14,17 @@ interface TransportIconProps {
   className?: string;
 }
 
-const iconMap: { [key: string]: Component } = {
+const iconMap: { [key: string]: React.ComponentType<{ className?: string }> } = {
   bus: Bus,
   metro: TrainTrack,
-  train: TrainTrack,
+  train: Train,
   taxi: CarTaxiFront,
   auto: CarTaxiFront,
+  'auto-rickshaw': CarTaxiFront,
   walking: Footprints,
+  walk: Footprints,
   bike: Bike,
+  'bike share': Bike,
   shuttle: BusFront,
 };
 
@@ -28,6 +32,7 @@ export function TransportIcon({
   transportType,
   className,
 }: TransportIconProps) {
-  const Icon = iconMap[transportType.toLowerCase()] || Bus;
+  const normalizedType = transportType.toLowerCase();
+  const Icon = iconMap[normalizedType] || Bus;
   return <Icon className={className} />;
 }
