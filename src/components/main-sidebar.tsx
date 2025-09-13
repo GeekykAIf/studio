@@ -44,6 +44,15 @@ const menuItems = [
   { href: '/support', label: 'Help & Support', icon: HelpCircle },
 ];
 
+const languageNames: { [key: string]: string } = {
+  en: "English",
+  es: "Spanish",
+  bn: "Bengali",
+  hi: "Hindi",
+  zh: "Chinese",
+  ar: "Arabic",
+};
+
 export function MainSidebar() {
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
@@ -87,7 +96,7 @@ export function MainSidebar() {
             <DropdownMenuContent align="end">
               {languageOptions.map((lang) => (
                  <DropdownMenuItem key={lang} onSelect={() => setLanguage(lang)}>
-                  {t(translations[lang][translations[lang]['Language' as keyof typeof translations[typeof lang]] as keyof typeof translations[typeof lang]])}
+                  {t(languageNames[lang])}
                 </DropdownMenuItem>
               ))}
             </DropdownMenuContent>
