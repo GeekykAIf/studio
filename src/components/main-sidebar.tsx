@@ -30,6 +30,7 @@ import {
 import { Logo } from './logo';
 import { ThemeToggle } from './theme-toggle';
 import { Button } from './ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
 
 const menuItems = [
   { href: '/', label: 'Route Planner', icon: Map },
@@ -69,10 +70,22 @@ export function MainSidebar() {
       <SidebarFooter className="items-center gap-4 p-4">
         <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:hidden">
           <ThemeToggle />
-          <Button variant="ghost" size="icon">
-            <Languages />
-            <span className="sr-only">Language</span>
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Languages />
+                <span className="sr-only">Language</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DropdownMenuItem>
+                English
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                Español
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
           <Button variant="ghost" size="icon">
             <Bell />
             <span className="sr-only">Notifications</span>
