@@ -4,10 +4,13 @@
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useAuth } from '@/context/auth-context';
-import { Loader2 } from 'lucide-react';
+import { Loader2, ArrowLeft } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { useRouter } from 'next/navigation';
 
 export default function ProfilePage() {
   const { user } = useAuth();
+  const router = useRouter();
 
   if (!user) {
     return (
@@ -20,8 +23,16 @@ export default function ProfilePage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>My Profile</CardTitle>
-        <CardDescription>Your personal information and account details.</CardDescription>
+        <div className="flex items-center gap-4">
+           <Button variant="ghost" size="icon" onClick={() => router.back()}>
+            <ArrowLeft />
+            <span className="sr-only">Back</span>
+          </Button>
+          <div>
+            <CardTitle>My Profile</CardTitle>
+            <CardDescription>Your personal information and account details.</CardDescription>
+          </div>
+        </div>
       </CardHeader>
       <CardContent>
          <div className="flex flex-col items-center gap-4 pt-8">
