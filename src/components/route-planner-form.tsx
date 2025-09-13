@@ -29,6 +29,7 @@ import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
+import { CardDescription } from './ui/card';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
@@ -75,6 +76,9 @@ export function RoutePlannerForm() {
       <Card>
         <CardHeader>
           <CardTitle>Plan Your Journey</CardTitle>
+          <CardDescription>
+            Welcome to Transit<span className="text-red-500">Link</span>
+          </CardDescription>
         </CardHeader>
         <CardContent>
           <Form {...form}>
