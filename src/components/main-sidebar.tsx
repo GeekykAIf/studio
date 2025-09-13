@@ -16,6 +16,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarSeparator,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import {
   Map,
@@ -56,6 +57,8 @@ const languageNames: { [key: string]: string } = {
 export function MainSidebar() {
   const pathname = usePathname();
   const { language, setLanguage, t } = useLanguage();
+  const { state } = useSidebar();
+
 
   const languageOptions = Object.keys(translations) as (keyof typeof translations)[];
 
@@ -120,3 +123,5 @@ export function MainSidebar() {
     </Sidebar>
   );
 }
+
+    
