@@ -27,7 +27,7 @@ const RouteSegmentSchema = z.object({
     .string()
     .describe('The mode of transport for this segment (e.g., walk, bus, metro, taxi).'),
   duration: z.string().describe('The estimated duration for this segment (e.g., "15 min").'),
-  cost: z.number().describe('The estimated cost for this segment in INR.'),
+  cost: z.number().describe('The estimated cost for this segment in Indian Rupees (₹).'),
   details: z.string().describe('Specific details for this segment, like bus number or metro line.'),
 });
 
@@ -36,7 +36,7 @@ const RouteSuggestionSchema = z.object({
   routeName: z.string().describe('A descriptive name for the entire route (e.g., "The Scenic Metro Path").'),
   segments: z.array(RouteSegmentSchema).describe('The sequence of segments that make up this route.'),
   totalTime: z.string().describe('The total estimated time for the entire route.'),
-  totalCost: z.number().describe('The total estimated cost for the entire route in INR.'),
+  totalCost: z.number().describe('The total estimated cost for the entire route in Indian Rupees (₹).'),
   userSentimentSummary: z
     .string()
     .describe('A summary of user sentiment regarding this route, derived from imagined user reviews.'),
@@ -68,15 +68,15 @@ const routePlanningPrompt = ai.definePrompt({
 Given a user's source, destination, and preferences, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
 For each route, you must provide:
-1. **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey").
-2. **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
+1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey").
+2.  **Route Segments:** A detailed breakdown of the journey into segments. Each segment must have:
     - \`transportType\`: The mode of transport (e.g., walk, bus, metro, taxi).
     - \`duration\`: Estimated time for the segment.
     - \`cost\`: Estimated cost in Indian Rupees (₹).
     - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park').
-3. **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
-4. **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
-5. **An Overall Score:** A score from 1 to 10, balancing cost, time, and user sentiment, reflecting the user's preference.
+3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
+4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
+5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, and user sentiment, reflecting the user's preference.
 
 **User Input:**
 *   **Source:** {{{source}}}
