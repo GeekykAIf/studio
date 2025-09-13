@@ -168,36 +168,6 @@ export function MainSidebar() {
 
         <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:hidden">
           <ThemeToggle />
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Languages />
-                <span className="sr-only">{t('Language')}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              {languageOptions.map((lang) => (
-                 <DropdownMenuItem key={lang} onSelect={() => setLanguage(lang)}>
-                  {t(languageNames[lang])}
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Bell />
-                <span className="sr-only">{t('Notifications')}</span>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Your route is ready!</DropdownMenuItem>
-              <DropdownMenuItem>Package delivered successfully.</DropdownMenuItem>
-              <DropdownMenuItem>New message from support.</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
         </div>
       </SidebarFooter>
     </Sidebar>

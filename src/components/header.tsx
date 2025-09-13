@@ -4,6 +4,9 @@
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { useLanguage } from '@/context/language-context';
 import Link from 'next/link';
+import { UserNav } from '@/components/user-nav';
+import { Suspense } from 'react';
+
 
 export function Header() {
   const { t } = useLanguage();
@@ -16,6 +19,9 @@ export function Header() {
           Welcome to Transit<span className="text-primary">Link</span>
         </h1>
       </div>
+      <Suspense fallback={null}>
+        <UserNav />
+      </Suspense>
     </header>
   );
 }
