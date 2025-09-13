@@ -84,6 +84,18 @@ export function MainSidebar() {
               <DropdownMenuItem>
                 Español
               </DropdownMenuItem>
+              <DropdownMenuItem>
+                Bengali
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                Hindi
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                Chinese
+              </DropdownMenuItem>
+              <DropdownMenuItem>
+                Arabic
+              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <Button variant="ghost" size="icon">
