@@ -15,6 +15,7 @@ import {
 import { useAuth } from '@/context/auth-context';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
 
 export function UserNav() {
   const { user, logout } = useAuth();
@@ -57,6 +58,10 @@ export function UserNav() {
           </DropdownMenuItem>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
+         <DropdownMenuItem onClick={() => router.back()}>
+          <ArrowLeft className="mr-2 h-4 w-4" />
+          Back
+        </DropdownMenuItem>
         <DropdownMenuItem onClick={logout}>
           Log out
         </DropdownMenuItem>
