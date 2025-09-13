@@ -56,9 +56,6 @@ const menuItems = [
   { href: '/logistics', label: 'Logistics', icon: Package },
   { href: '/explore', label: 'Explore Places', icon: Compass },
   { href: '/tracking', label: 'Live Tracking', icon: Waypoints },
-  { href: '/profile', label: 'Profile', icon: User },
-  { href: '/settings', label: 'Settings', icon: Settings },
-  { href: '/support', label: 'Help & Support', icon: HelpCircle },
 ];
 
 const languageNames: { [key: string]: string } = {
@@ -135,9 +132,45 @@ export function MainSidebar() {
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
+        <SidebarSeparator />
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <Link href="/profile">
+              <SidebarMenuButton
+                isActive={pathname === '/profile'}
+                tooltip={t('Profile')}
+              >
+                <User />
+                <span>{t('Profile')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Link href="/settings">
+              <SidebarMenuButton
+                isActive={pathname === '/settings'}
+                tooltip={t('Settings')}
+              >
+                <Settings />
+                <span>{t('Settings')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <Link href="/support">
+              <SidebarMenuButton
+                isActive={pathname === '/support'}
+                tooltip={t('Help & Support')}
+              >
+                <HelpCircle />
+                <span>{t('Help & Support')}</span>
+              </SidebarMenuButton>
+            </Link>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarContent>
       <SidebarSeparator />
-      <SidebarFooter className="flex flex-col gap-4 p-4">
+      <SidebarFooter className="flex flex-col gap-2 p-2">
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="destructive" className="w-full gap-2 group-data-[collapsible=icon]:w-auto group-data-[collapsible=icon]:aspect-square" disabled={isEmergency}>
@@ -168,7 +201,7 @@ export function MainSidebar() {
           </AlertDialogContent>
         </AlertDialog>
 
-        <div className="flex w-full items-center justify-center gap-2 group-data-[collapsible=icon]:flex-col">
+        <div className="flex w-full items-center justify-center gap-1 group-data-[collapsible=icon]:flex-col">
             <Link href="/notifications" className="w-full group-data-[collapsible=icon]:w-auto">
                 <Button variant="ghost" size="icon" aria-label={t('Notifications')} className="w-full group-data-[collapsible=icon]:w-auto">
                     <Bell />
@@ -176,7 +209,7 @@ export function MainSidebar() {
             </Link>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                 <Button variant="ghost" size="icon" aria-label={t('Language')}>
+                 <Button variant="ghost" size="icon" aria-label={t('Language')} className="w-full group-data-[collapsible=icon]:w-auto">
                     <Languages />
                   </Button>
               </DropdownMenuTrigger>
@@ -194,7 +227,9 @@ export function MainSidebar() {
                 ))}
               </DropdownMenuContent>
             </DropdownMenu>
-            <ThemeToggle />
+            <div className="w-full group-data-[collapsible=icon]:w-auto">
+              <ThemeToggle />
+            </div>
         </div>
       </SidebarFooter>
     </Sidebar>
