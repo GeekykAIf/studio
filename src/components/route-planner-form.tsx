@@ -23,7 +23,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Loader2, ArrowRight } from 'lucide-react';
 import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
@@ -165,7 +165,7 @@ export function RoutePlannerForm() {
           {results.length > 0 ? (
             results.map((route, index) => (
               <Card key={index}>
-                <CardContent className="p-6">
+                <CardContent className="p-6 pb-0">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-4">
                       <TransportIcon transportType={route.transportType} className="h-8 w-8 text-primary" />
@@ -184,7 +184,7 @@ export function RoutePlannerForm() {
                         <p className="text-muted-foreground">ETA</p>
                       </div>
                       <div className="text-center">
-                        <p className="font-semibold">${route.cost.toFixed(2)}</p>
+                        <p className="font-semibold">₹{route.cost.toFixed(2)}</p>
                         <p className="text-muted-foreground">Cost</p>
                       </div>
                     </div>
@@ -201,6 +201,9 @@ export function RoutePlannerForm() {
                         </Badge>
                    </div>
                 </CardContent>
+                <CardFooter className="p-6">
+                    <Button className="w-full">Book Now</Button>
+                </CardFooter>
               </Card>
             ))
           ) : (
