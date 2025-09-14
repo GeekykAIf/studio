@@ -18,6 +18,7 @@ const RoutePlanningInputSchema = z.object({
   preferences: z
     .enum(['fastest', 'cheapest', 'balanced'])
     .describe('The user preference for route planning: fastest, cheapest, or balanced.'),
+  notes: z.string().optional().describe('Any additional notes or preferences from the user to find the most suitable route.'),
 });
 export type RoutePlanningInput = z.infer<typeof RoutePlanningInputSchema>;
 
@@ -65,7 +66,7 @@ const routePlanningPrompt = ai.definePrompt({
   output: {schema: RoutePlanningOutputSchema},
   prompt: `You are an AI travel concierge named 'TransitLink AI'. Your goal is to provide creative, helpful, and personalized multimodal route suggestions. Go beyond simple directions and offer a delightful planning experience.
 
-Given a user's source, destination, and preferences, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
+Given a user's source, destination, preferences, and any additional notes, you will generate a list of 3-4 distinct and plausible routes. The source may be provided as coordinates, in which case you should interpret it as the user's current location.
 
 For each route, you must provide:
 1.  **A Route Name:** A short, catchy name for the route (e.g., "Speedy Metro Hop", "Budget Bus Journey").
@@ -76,12 +77,13 @@ For each route, you must provide:
     - \`details\`: Specific info like a bus number ('Bus 74A'), metro line ('Blue Line'), or direction ('Walk towards City Park').
 3.  **Totals:** The \`totalTime\` and \`totalCost\` for the entire route.
 4.  **User Sentiment:** A brief, imagined summary of the user experience (e.g., "Praised for its scenic views, but can be crowded during peak hours.").
-5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, and user sentiment, reflecting the user's preference.
+5.  **An Overall Score:** A score from 1 to 10, balancing cost, time, user sentiment and any additional user notes to determine suitability.
 
 **User Input:**
 *   **Source:** {{{source}}}
 *   **Destination:** {{{destination}}}
 *   **Preference:** {{{preferences}}}
+*   **Notes:** {{{notes}}}
 
 **Available Transport Methods:**
 *   Bus
@@ -93,7 +95,7 @@ For each route, you must provide:
 *   Walking
 *   Bike Share
 
-Generate a diverse list of suggestions that reflect the user's preference. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. Ensure the generated data is realistic. Make the journey sound appealing!`,
+Generate a diverse list of suggestions that reflect the user's preference and notes. For a 'balanced' preference, suggest a route that might combine a metro ride with a scenic walk. For 'cheapest', prioritize buses and walking. For 'fastest', prefer taxis and metro. If the user provides notes, heavily factor them into your suggestions. For example, if they mention "stroller access", avoid routes with many stairs. Ensure the generated data is realistic. Make the journey sound appealing!`,
 });
 
 // Define the Genkit flow for route planning

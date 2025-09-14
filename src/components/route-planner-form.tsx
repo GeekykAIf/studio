@@ -27,17 +27,19 @@ import {
 } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
-import { Loader2, ArrowRight, LocateFixed, Plus, MoreHorizontal } from 'lucide-react';
+import { Loader2, ArrowRight, LocateFixed, MoreHorizontal } from 'lucide-react';
 import { TransportIcon } from './transport-icon';
 import { Badge } from './ui/badge';
 import { useToast } from '@/hooks/use-toast';
 import { Separator } from './ui/separator';
 import { CardDescription } from './ui/card';
+import { Textarea } from './ui/textarea';
 
 const formSchema = z.object({
   source: z.string().min(3, { message: 'Source must be at least 3 characters.' }),
   destination: z.string().min(3, { message: 'Destination must be at least 3 characters.' }),
   preferences: z.enum(['fastest', 'cheapest', 'balanced']),
+  notes: z.string().optional(),
 });
 
 type FormValues = z.infer<typeof formSchema>;
@@ -54,6 +56,7 @@ function RoutePlannerFormComponent() {
       source: '',
       destination: '',
       preferences: 'balanced',
+      notes: '',
     },
   });
 
@@ -164,6 +167,25 @@ function RoutePlannerFormComponent() {
                   )}
                 />
               </div>
+
+               <FormField
+                control={form.control}
+                name="notes"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Notes (Optional)</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="e.g., 'I need a route with wheelchair access' or 'I want a scenic route'"
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                     <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:items-end">
                 <FormField
                   control={form.control}
